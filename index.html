@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .console {
+            background-color: #1e1e1e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 16px;
+        }
+        .console p {
+            margin: 5px 0;
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚗 Vehicle Demo</h1>
+    <h3>Console Output:</h3>
+    <div class="console" id="output"></div>
+
+    <script>
+        // Capture console.log output
+        const outputDiv = document.getElementById('output');
+        const originalLog = console.log;
+        console.log = function(message) {
+            originalLog(message);
+            const p = document.createElement('p');
+            p.textContent = '> ' + message;
+            outputDiv.appendChild(p);
+        };
+
+        // Implement the Car class
+        class Car {
+            constructor(make, model, year) {
+                this.make = make;
+                this.model = model;
+                this.year = year;
+            }
+
+            start() {
+                console.log("Car engine started");
+            }
+        }
+
+        // Create an instance of Car and call start method
+        const myCar = new Car("Toyota", "Camry", 2024);
+        console.log(`Created car: ${myCar.year} ${myCar.make} ${myCar.model}`);
+        myCar.start();
+    </script>
+</body>
+</html>
